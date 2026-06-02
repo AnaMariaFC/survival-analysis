@@ -1,0 +1,53 @@
+---
+title: "Survival Analysis"
+format: html
+---
+
+### Dados de Hepatite
+
+```{r}
+# Dados
+grupo_controle<-c()
+length(grupo_controle)
+grupo_esteroide<-c()
+length(grupo_esteroide)
+
+# Censura
+status_controle<-c()
+length(status_controle)
+status_esteroide<-c()
+length(status_esteroide)
+
+# Criando um Data Frame
+dados_hepatite<-data.frame(
+    tempo=c(grupo_controle,grupo_esteroide),
+    status=c(status_controle,status_esteroide),
+    grupo=c(rep("Controle",length(grupo_controle)),rep("Esteroide",length(grupo_esteroide))
+);dados_hepatite
+
+# Análise de Sobrevivẽncia
+library(survival)
+analise<-survfit(Surv(tempo,status)~grupo,data=dados_hepatite);analise
+
+# Criando o gráfico
+plot(
+    analise,
+    col=c("darkblue","darkred"),
+    lty=1,  #Tipo de linha
+    lwd=2,  #Espessura da linha
+    xlab="Semanas",
+    ylab="Probabilidade de Sobrevivência",
+    main="Análise de Sobrevivência - Dados da Hepatite"
+)
+legend(
+    "topright",
+    legend=c("Controle","Esteroide"),
+    col=c("darkblue","darkred"),
+    lty=1,
+    lwd=2
+
+)
+
+# Teste de Log-Rank
+logrank_test<-survdiff(Surv(tempo,status)~grupo,data=dados_hepatite);logrank_test
+

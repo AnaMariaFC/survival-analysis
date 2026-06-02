@@ -1,0 +1,50 @@
+# Dados da Malária por semanas
+grupo01<-c(7,8,8,8,8,12,12,17,18,22,30,30,30,30,30,30)
+length(grupo01)
+grupo02<-c(8,8,9,10,10,14,15,15,18,19,21,22,22,23,25)
+length(grupo02)
+grupo03<-c(8,8,8,8,8,8,9,10,10,10,11,17,19)
+length(grupo03)
+
+# Censura
+status_grupo01<-c(rep(1,10),rep(0,6));status_grupo01
+length(status_grupo01)
+status_grupo02<-c(rep(1,15));status_grupo02
+length(status_grupo02)
+status_grupo03<-c(rep(1,13));status_grupo03
+length(status_grupo03)
+
+# Criando um DataFrame
+dados_malaria<-data.frame(
+    tempo=c(grupo01,grupo02,grupo03),
+    status=c(status_grupo01,status_grupo02,status_grupo03),
+    grupo=c(rep("Grupo 1",length(grupo01)),rep("Grupo 2",length(grupo02)),rep("Grupo 3",length(grupo03)))
+);dados_malaria
+
+#install.packages(survival)
+library(survival)
+
+analise_malaria<-survfit(Surv(tempo,status)~grupo,data=dados_malaria);analise_malaria
+
+plot(analise_malaria,
+    lty=1,
+    lwd=2,
+    col=c(1,2,3),
+    xlab="Tempo (semanas)",
+    ylab="Probabilidade de Sobrevivência (Ŝ(t))",
+    main="Análise de Sobrevivência - Dados da Malária"
+)
+
+legend("topright",
+       legend=c("Grupo 1","Grupo 2","Grupo 3"),
+       col=c(1,2,3),
+       lty=1
+)
+
+summary(dados_malaria)
+
+summary(analise_malaria)$table
+
+# Modelo com 99% de confiança
+modelo_99 <- survfit(Surv(tempo, status) ~ grupo, data = dados_malaria, conf.int = 0.99)
+summary(modelo_99)$table[, c("median", "0.99LCL", "0.99UCL")]

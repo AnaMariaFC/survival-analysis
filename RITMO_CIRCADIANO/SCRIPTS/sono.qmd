@@ -1,0 +1,37 @@
+---
+title: "Análise de Sobrevivência: Ritmo Circadiano"
+author: "Ana Maria"
+professor: "Prof. Cleanderson"
+date: "2026-06-02"
+format:
+  html:
+    toc: true
+    toc-title: "Sumário"
+    theme: cosmo
+    code-fold: true
+execute:
+  warning: false
+  message: false
+---
+
+### 1. Introdução e Contestualização
+
+" Duas vezes ao dia (isto é, antes de dormir e ao acordar), os participantes coletavam amostras de saliva em casa, utilizando frascos apropriados. As amostras de saliva foram utilizadas para a extração de RNA e para a mensuração da indução de genes do relógio biológico específicos, bem como para a avaliação de hormônios específicos. Foi exigido dos participantes do estudo um período de *washout* (suspensão) de medicamentos de, no mínimo, uma semana. "
+
+" saliva.csv – concentrações de genes do relógio biológico e de hormônios na saliva, coletadas antes de dormir e após acordar. Estão incluídas duas amostras por participante: uma antes do sono e outra após o despertar, conforme indicado na coluna de dados "Sample". Os níveis de melatonina são apresentados em μg de melatonina por μg de proteína, enquanto os níveis de cortisol são expressos em μg de cortisol por 100 μg de proteína. Não foram fornecidos dados referentes às concentrações de genes do relógio biológico e de hormônios para o participante User_21, devido a problemas nas amostras salivares que impossibilitaram a sua análise. "
+
+### 2. Organizando os Dados e Pacotes  
+
+### 3. Estatística Descritiva  
+
+### 4. Estimador de Kaplan-Meier  
+
+### 5. Teste de Log-Rank  
+
+### 6. Modelo de Riscos Proporcionais de Cox  
+
+### 7. Verificação dos Pressupostos de Cox
+
+### 8. Conclusão  
+
+Obrigado! =)
